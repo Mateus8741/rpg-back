@@ -4,6 +4,7 @@ import { ZodTypeProvider, serializerCompiler, validatorCompiler } from "fastify-
 import { createHero } from "./routes/createHero";
 import { getAllHeroes } from "./routes/getAllHeroes";
 import { getOneHero } from "./routes/getOneHero";
+import { updateHero } from "./routes/updateHero";
 
 const app = fastify().withTypeProvider<ZodTypeProvider>();
 
@@ -18,7 +19,8 @@ app.setSerializerCompiler(serializerCompiler);
 app.register(createHero);
 app.register(getAllHeroes);
 app.register(getOneHero);
+app.register(updateHero);
 
 app.listen({port: 3100, host: "0.0.0.0"}).then(() => {
-  console.log("Server is running on port 3000");
+  console.log("Server is running on port 3100");
 });
