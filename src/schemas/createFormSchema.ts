@@ -1,13 +1,18 @@
 import { z } from 'zod'
 
+// O front envia números (Number(...)) e o formulário antigo enviava strings:
+// aceitamos os dois formatos.
+const num = z.coerce.number().min(0)
+const text = z.coerce.string()
+
 export const createFormSchema = z.object({
   id: z.string().optional(),
   nome: z.string().min(3).max(20),
-  level: z.string().min(1).max(100),
-  exp: z.string().min(0).max(1000000),
-  gold: z.string().min(0).max(1000000),
-  maxAtk: z.string().min(0).max(1000000),
-  maxDef: z.string().min(0).max(1000000),
+  level: num,
+  exp: num,
+  gold: num,
+  maxAtk: num,
+  maxDef: num,
 
   cabeca: z.string(),
   peito: z.string(),
@@ -16,35 +21,35 @@ export const createFormSchema = z.object({
   armaEsquerda: z.string(),
   armaDireita: z.string(),
 
-  hp: z.string().min(0).max(1000000),
-  mp: z.string().min(0).max(1000000),
-  forca: z.string().min(0).max(1000000),
-  agilidade: z.string().min(0).max(1000000),
-  destreza: z.string().min(0).max(1000000),
-  constituicao: z.string().min(0).max(1000000),
-  inteligencia: z.string().min(0).max(1000000),
+  hp: num,
+  mp: num,
+  forca: text,
+  agilidade: text,
+  destreza: text,
+  constituicao: text,
+  inteligencia: text,
 
-  fobias: z.array(
-    z.object({
-      monstro: z.string(),
-      quantidade: z.string().min(0).max(1000000),
-    }),
-  ),
+  fobias: z
+    .array(z.object({ monstro: z.string(), quantidade: num }))
+    .default([]),
 
-  habilidade: z.array(
-    z.object({
-      nome: z.string(),
-      desgaste: z.string().min(0).max(1000000),
-      custoMP: z.string().min(0).max(1000000),
-    }),
-  ),
+  habilidade: z
+    .array(z.object({ nome: z.string(), desgaste: num, custoMP: num }))
+    .default([]),
 
-  inventario: z.array(
-    z.object({
-      nome: z.string(),
-      quantidade: z.string().min(0).max(1000000),
-    }),
-  ),
+  inventario: z
+    .array(z.object({ nome: z.string(), quantidade: num }))
+    .default([]),
+
+  talentos: z
+    .array(
+      z.object({
+        nome: z.string(),
+        descricao: z.string().default(''),
+        nivel: num,
+      }),
+    )
+    .default([]),
 })
 
 export type CreateFormSchema = z.infer<typeof createFormSchema>
